@@ -1,0 +1,53 @@
+flowchart TD
+    A([User Opens App]) --> B{Authenticated?}
+    B -->|No| C[Login Page]
+    C --> D[Enter Email & Password]
+    D --> E{Valid Credentials?}
+    E -->|No| F[Show Error]
+    F --> D
+    E -->|Yes| G{Requires Password Change?}
+    G -->|Yes| H[Change Password Page]
+    H --> I[Set New Password]
+    I --> J{Has Display Name?}
+    G -->|No| J
+    J -->|No| K[Set Display Name Page]
+    K --> L[Choose Unique Display Name]
+    L --> M[Dashboard]
+    J -->|Yes| M
+    B -->|Yes| M
+
+    M --> N{Select Module}
+
+    N -->|User Mgmt| O[User Management]
+    O --> O1[View Users]
+    O --> O2[Add User / Bulk Upload]
+    O --> O3[Delete User]
+
+    N -->|Visitors| P[Visitor Management]
+    P --> P1[Register Visitor]
+    P --> P2[Check In / Out]
+
+    N -->|Assets| Q[Asset Management]
+    Q --> Q1[Register Asset]
+    Q --> Q2[Assign / Unassign]
+
+    N -->|Requisitions| R[Requisition Management]
+    R --> R1[Create Request]
+    R --> R2[Update Status]
+
+    N -->|Chat| S[Team Chat]
+    S --> S1[Send Message]
+    S1 --> S2{Contains @mention?}
+    S2 -->|Yes| S3[Create Notification for Tagged User]
+    S3 --> S4[Message Sent]
+    S2 -->|No| S4
+
+    N -->|Settings| T[Settings Page]
+    T --> T1[Update Profile]
+    T --> T2[Notification Preferences]
+    T --> T3[Change Password]
+
+    N -->|Notifications| U[View Notifications]
+    U --> U1[Mark as Read]
+    U --> U2{Has Link?}
+    U2 -->|Yes| U3[Navigate to Source]

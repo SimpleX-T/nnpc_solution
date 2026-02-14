@@ -1,0 +1,84 @@
+erDiagram
+    USER {
+        string id PK
+        string email UK
+        string password
+        string fullName
+        string displayName
+        Role role
+        string department
+        boolean isVerified
+        boolean requiresPasswordChange
+        boolean hasSeenWalkthrough
+        string bio
+        string image
+        datetime createdAt
+        datetime updatedAt
+    }
+
+    NOTIFICATION_PREFERENCES {
+        boolean emailNotifications
+        boolean browserNotifications
+        boolean marketingEmails
+        boolean securityAlerts
+    }
+
+    NOTIFICATION {
+        string id PK
+        string title
+        string message
+        NotificationType type
+        boolean isRead
+        string link
+        datetime createdAt
+        string userId FK
+    }
+
+    VISITOR {
+        string id PK
+        string fullName
+        string phoneNumber
+        string purpose
+        VisitorStatus status
+        datetime visitDate
+        datetime checkInTime
+        datetime checkOutTime
+        datetime createdAt
+        string hostId FK
+    }
+
+    ASSET {
+        string id PK
+        string name
+        string serialNumber UK
+        AssetCategory category
+        AssetStatus status
+        datetime createdAt
+        datetime updatedAt
+        string assignedToId FK
+    }
+
+    REQUISITION {
+        string id PK
+        RequisitionCategory category
+        string description
+        Priority priority
+        RequisitionStatus status
+        datetime createdAt
+        datetime updatedAt
+        string requesterId FK
+    }
+
+    MESSAGE {
+        string id PK
+        string content
+        datetime createdAt
+        string senderId FK
+    }
+
+    USER ||--o| NOTIFICATION_PREFERENCES : "has"
+    USER ||--o{ NOTIFICATION : "receives"
+    USER ||--o{ VISITOR : "hosts"
+    USER ||--o{ ASSET : "is assigned"
+    USER ||--o{ REQUISITION : "submits"
+    USER ||--o{ MESSAGE : "sends"

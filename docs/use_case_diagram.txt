@@ -1,0 +1,80 @@
+graph TB
+    subgraph Actors
+        Admin["🔑 Admin"]
+        Staff["👤 Staff"]
+    end
+
+    subgraph Authentication
+        UC1["Login"]
+        UC2["Change Password"]
+        UC3["Set Display Name"]
+    end
+
+    subgraph Dashboard
+        UC4["View Dashboard Stats"]
+        UC5["View Charts & Analytics"]
+    end
+
+    subgraph User Management
+        UC6["Create User"]
+        UC7["Bulk Upload Users via CSV"]
+        UC8["View All Users"]
+        UC9["Delete User"]
+        UC10["View User Profile"]
+    end
+
+    subgraph Visitor Management
+        UC11["Register Visitor"]
+        UC12["Check In Visitor"]
+        UC13["Check Out Visitor"]
+        UC14["View All Visitors"]
+    end
+
+    subgraph Asset Management
+        UC15["Register Asset"]
+        UC16["Assign Asset to User"]
+        UC17["Unassign Asset"]
+        UC18["View All Assets"]
+    end
+
+    subgraph Requisition Management
+        UC19["Create Requisition"]
+        UC20["Update Requisition Status"]
+        UC21["View All Requisitions"]
+    end
+
+    subgraph Team Chat
+        UC22["Send Message"]
+        UC23["Mention User with @"]
+        UC24["View Messages"]
+    end
+
+    subgraph Notifications
+        UC25["Receive Notifications"]
+        UC26["Mark as Read"]
+    end
+
+    subgraph Settings
+        UC27["Update Profile"]
+        UC28["Update Notification Preferences"]
+    end
+
+    Admin --> UC1 & UC2 & UC3
+    Admin --> UC4 & UC5
+    Admin --> UC6 & UC7 & UC8 & UC9 & UC10
+    Admin --> UC11 & UC12 & UC13 & UC14
+    Admin --> UC15 & UC16 & UC17 & UC18
+    Admin --> UC19 & UC20 & UC21
+    Admin --> UC22 & UC23 & UC24
+    Admin --> UC25 & UC26
+    Admin --> UC27 & UC28
+
+    Staff --> UC1 & UC2 & UC3
+    Staff --> UC4
+    Staff --> UC10
+    Staff --> UC11 & UC14
+    Staff --> UC18
+    Staff --> UC19 & UC21
+    Staff --> UC22 & UC23 & UC24
+    Staff --> UC25 & UC26
+    Staff --> UC27 & UC28
